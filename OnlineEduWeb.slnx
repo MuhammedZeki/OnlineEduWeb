@@ -1,1 +1,8 @@
-<Solution />
+<Solution>
+  <Project Path="OnlineEdu.API/OnlineEdu.API.csproj" Id="1f3d5037-ac80-40cb-b714-e578653ab8a1" />
+  <Project Path="OnlineEdu.Business/OnlineEdu.Business.csproj" Id="a2316d00-d30f-4cce-ad5a-f3f9dd56784c" />
+  <Project Path="OnlineEdu.DataAccess/OnlineEdu.DataAccess.csproj" Id="37fa081f-3ecd-4f04-ac03-41d5401b122c" />
+  <Project Path="OnlineEdu.DTO/OnlineEdu.DTO.csproj" Id="b2173073-c2d6-4028-85e3-b26f4dfa12bb" />
+  <Project Path="OnlineEdu.Entity/OnlineEdu.Entity.csproj" Id="528fcc39-95d3-4390-904e-25c4ba923f03" />
+  <Project Path="OnlineEdu.WebUI/OnlineEdu.WebUI.csproj" Id="0bcab19c-44aa-4f30-8377-e5a8ca76e235" />
+</Solution>
