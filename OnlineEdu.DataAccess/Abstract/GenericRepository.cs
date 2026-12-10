@@ -1,0 +1,66 @@
+﻿using Microsoft.EntityFrameworkCore;
+using OnlineEdu.DataAccess.Context;
+using System.Linq.Expressions;
+
+namespace OnlineEdu.DataAccess.Abstract;
+
+public class GenericRepository<T> : IRepository<T> where T : class
+{
+    protected readonly OnlineEduContext _context;
+
+    public GenericRepository(OnlineEduContext context)
+    {
+        _context = context;
+    }
+
+    public DbSet<T> Table { get=> _context.Set<T>(); }
+
+    public int Count()
+    {
+        return Table.Count();
+    }
+
+    public void Create(T entity)
+    {
+        Table.Add(entity);
+        _context.SaveChanges();
+    }
+
+    public void Delete(int id)
+    {
+        var entity = Table.Find(id);
+        Table.Remove(entity);
+        _context.SaveChanges();
+}
+
+    public int FilteredCount(Expression<Func<T, bool>> predicate)
+    {
+        return Table.Where(predicate).Count();
+    }
+
+    public List<T> GetList()
+    {
+        return Table.ToList();
+    }
+
+    public T GetByFilter(Expression<Func<T, bool>> predicate)
+    {
+        return Table.Where(predicate).FirstOrDefault();
+    }
+
+    public List<T> GetByFilterList(Expression<Func<T, bool>> predicate)
+    {
+        return Table.Where(predicate).ToList();
+    }
+
+    public T GetById(int id)
+    {
+        return Table.Find(id);
+    }
+
+    public void Update(T entity) 
+    {
+        Table.Update(entity);
+        _context.SaveChanges();
+    }
+}
