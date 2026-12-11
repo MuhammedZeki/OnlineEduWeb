@@ -46,6 +46,4 @@ public class BannersController(IGenericService<Banner> _bannerService,IMapper _m
         _bannerService.TUpdate(Banner);
         return Ok("Banner bilgileri güncellendi");
     }
-
-
 }

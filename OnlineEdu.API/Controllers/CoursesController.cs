@@ -9,7 +9,7 @@ namespace OnlineEdu.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CourseController(ICourseService _courseService,IMapper _mapper) : ControllerBase
+    public class CoursesController(ICourseService _courseService,IMapper _mapper) : ControllerBase
     {
         [HttpGet]
         public IActionResult Get()
