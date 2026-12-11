@@ -2,7 +2,7 @@
 
 namespace OnlineEdu.Business.Abstract;
 
-public interface IGenericSerivces<T> where T : class
+public interface IGenericService<T> where T : class
 {
     List<T> TGetList();
     List<T> TGetByFilterList(Expression<Func<T, bool>> predicate);

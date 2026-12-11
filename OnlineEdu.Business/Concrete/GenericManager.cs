@@ -4,7 +4,7 @@ using System.Linq.Expressions;
 
 namespace OnlineEdu.Business.Concrete;
 
-public class GenericManager<T>(IRepository<T> _repository) : IGenericSerivces<T> where T : class
+public class GenericManager<T>(IRepository<T> _repository) : IGenericService<T> where T : class
 {
     public void TCreate(T entity)
     {

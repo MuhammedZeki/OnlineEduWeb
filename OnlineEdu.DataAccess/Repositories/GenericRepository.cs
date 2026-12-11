@@ -1,8 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using OnlineEdu.DataAccess.Abstract;
 using OnlineEdu.DataAccess.Context;
 using System.Linq.Expressions;
 
-namespace OnlineEdu.DataAccess.Abstract;
+namespace OnlineEdu.DataAccess.Repositories;
 
 public class GenericRepository<T> : IRepository<T> where T : class
 {
