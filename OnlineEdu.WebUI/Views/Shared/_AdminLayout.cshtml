@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" type="image/png" sizes="16x16" href="~/matrix-admin-master/assets/images/favicon.png">
+    <title>Matrix Template - The Ultimate Multipurpose admin template</title>
+    <link href="~/matrix-admin-master/dist/css/style.min.css" rel="stylesheet">
+    <link href="~/matrix-admin-master/assets/libs/toastr/build/toastr.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="preloader">
+        <div class="lds-ripple">
+            <div class="lds-pos"></div>
+            <div class="lds-pos"></div>
+        </div>
+    </div>
+    <div id="main-wrapper">
+        
+        @Html.Partial("Partials/Admin/_Header")
+
+        @Html.Partial("Partials/Admin/_SideBar")
+
+        
+        <div class="page-wrapper">
+            @Html.Partial("Partials/Admin/_Bread")
+            
+            @RenderBody();
+            @Html.Partial("Partials/Admin/_Footer")
+        </div>
+    </div>
+    @Html.Partial("Partials/Admin/_Script")
+</body>
+
+</html>
