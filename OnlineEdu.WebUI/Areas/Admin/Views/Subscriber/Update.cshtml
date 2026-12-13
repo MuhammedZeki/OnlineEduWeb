@@ -1,0 +1,140 @@
+﻿@model UpdateSubscriberDto
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Abone Bilgisi Güncelle";
+}
+
+<style>
+    .about-form-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: 1px solid #e0e0e0;
+        margin-top: 20px;
+        overflow: hidden;
+    }
+
+    .about-form-group .form-check-input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: #343a40;
+    }
+
+    .about-form-body {
+        padding: 25px;
+    }
+
+    .about-form-group {
+        margin-bottom: 20px;
+    }
+
+        .about-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #343a40;
+        }
+
+        .about-form-group .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+            .about-form-group .form-control:focus {
+                border-color: #343a40;
+                box-shadow: 0 0 0 3px rgba(52,58,64,0.1);
+                outline: none;
+            }
+
+        .about-form-group textarea {
+            resize: vertical;
+        }
+
+    .about-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 15px;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .btn-about {
+        display: inline-block;
+        padding: 9px 20px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid;
+        transition: all 0.2s ease;
+    }
+
+    .btn-about-save {
+        color: #fff;
+        background-color: #343a40;
+        border-color: #343a40;
+    }
+
+        .btn-about-save:hover {
+            color: #343a40;
+            background-color: #fff;
+        }
+
+    .btn-about-cancel {
+        color: #6c757d;
+        background-color: transparent;
+        border-color: #6c757d;
+    }
+
+        .btn-about-cancel:hover {
+            color: #fff;
+            background-color: #6c757d;
+        }
+
+    @@media (max-width: 576px) {
+        .about-form-body {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="about-form-container">
+
+    <div class="about-form-body">
+
+        <form method="post" asp-action="Update" asp-controller="Subscriber" asp-area="Admin">
+            <input type="hidden" asp-for="SubscriberId" />
+
+            <div class="about-form-group">
+                <label asp-for="Email">E-posta</label>
+                <input asp-for="Email" class="form-control"
+                       placeholder="E-posta giriniz..." />
+            </div>
+
+            <div class="about-form-group">
+                <label asp-for="IsActive">Aktif mi?</label>
+                <input asp-for="IsActive" type="checkbox" class="form-check-input" />
+            </div>
+
+            
+
+            <div class="about-form-actions">
+                <button type="submit" class="btn-about btn-about-save">
+                    Güncelle
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>

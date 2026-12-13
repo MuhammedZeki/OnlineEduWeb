@@ -1,8 +1,6 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.Business.Abstract;
-using OnlineEdu.DTO.DTOs.AboutDTOs;
 using OnlineEdu.DTO.DTOs.ContactDTOs;
 using OnlineEdu.Entity.Entities;
 

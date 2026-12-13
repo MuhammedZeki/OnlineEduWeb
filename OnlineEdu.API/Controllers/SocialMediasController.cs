@@ -1,8 +1,6 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.Business.Abstract;
-using OnlineEdu.DTO.DTOs.BannerDTOs;
 using OnlineEdu.DTO.DTOs.SocialMediaDTOs;
 using OnlineEdu.Entity.Entities;
 
@@ -10,7 +8,7 @@ namespace OnlineEdu.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class SocialMedaisController(IGenericService<SocialMedia> _socialMediaService,IMapper _mapper) : ControllerBase
+    public class SocialMediasController(IGenericService<SocialMedia> _socialMediaService,IMapper _mapper) : ControllerBase
     {
         [HttpGet]
         public IActionResult GetAll()

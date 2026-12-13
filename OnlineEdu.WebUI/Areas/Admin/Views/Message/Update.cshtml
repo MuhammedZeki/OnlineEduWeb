@@ -1,8 +1,8 @@
-﻿@model UpdateMessageDto
+﻿@model UpdateSocialMediaDto
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Mesaj Bilgisi Güncelle";
+    ViewData["Title"] = "Sosyal Medya Bilgisi Güncelle";
 }
 
 <style>
@@ -105,31 +105,25 @@
 
     <div class="about-form-body">
 
-        <form method="post" asp-action="Update" asp-controller="Message" asp-area="Admin">
-            <input type="hidden" asp-for="MessageId" />
+        <form method="post" asp-action="Update" asp-controller="SocialMedia" asp-area="Admin">
+            <input type="hidden" asp-for="SocialMediaId" />
 
             <div class="about-form-group">
-                <label asp-for="Name">İsim</label>
-                <input asp-for="Name" class="form-control"
-                       placeholder="İsim giriniz..." />
+                <label asp-for="Icon">İkon</label>
+                <input asp-for="Icon" class="form-control"
+                       placeholder="İkon giriniz..." />
             </div>
 
             <div class="about-form-group">
-                <label asp-for="Email">E-posta</label>
-                <input asp-for="Email" class="form-control"
-                       placeholder="E-posta adresini giriniz..." />
+                <label asp-for="Url">URL</label>
+                <input asp-for="Url" class="form-control"
+                       placeholder="URL giriniz..." />
             </div>
 
             <div class="about-form-group">
-                <label asp-for="Subject">Konu</label>
-                <input asp-for="Subject" class="form-control"
-                       placeholder="Konuyu giriniz..." />
-            </div>
-
-            <div class="about-form-group">
-                <label asp-for="Content">İçerik</label>
-                <textarea asp-for="Content" class="form-control"
-                          placeholder="İçeriği giriniz..."></textarea>
+                <label asp-for="Title">Başlık</label>
+                <input asp-for="Title" class="form-control"
+                       placeholder="Başlığı giriniz..." />
             </div>
 
             <div class="about-form-actions">

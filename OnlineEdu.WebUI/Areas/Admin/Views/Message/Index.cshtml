@@ -1,6 +1,6 @@
-﻿@model List<ResultMessageDto>
+﻿@model List<ResultSocialMediaDto>
 @{
-    ViewData["Title"] = "Mesaj Bilgileri";
+    ViewData["Title"] = "Sosyal Medya Bilgileri";
     Layout = "_AdminLayout";
 }
 @{
@@ -118,10 +118,9 @@
         <thead>
             <tr>
                 <th>#</th>
-                <th>İsim</th>
-                <th>E-posta</th>
-                <th>Konu</th>
-                <th>İçerik</th>
+                <th>İkon</th>
+                <th>URL</th>
+                <th>Başlık</th>
                 <th></th>
             </tr>
         </thead>
@@ -130,14 +129,13 @@
             {
                 <tr>
                     <td>@count</td>
-                    <td>@item.Name</td>
-                    <td>@item.Email</td>
-                    <td>@item.Subject</td>
-                    <td>@item.Content</td>
+                    <td>@item.Icon</td>
+                    <td>@item.Url</td>
+                    <td>@item.Title</td>
                     <td>
                         <div class="action-buttons">
-                            <a asp-controller="Message" asp-action="Delete" asp-route-id="@item.MessageId" class="btn-sil">Sil</a>
-                            <a asp-controller="Message" asp-action="Update" asp-route-id="@item.MessageId" class="btn-guncelle">Güncelle</a>
+                            <a asp-controller="SocialMedia" asp-action="Delete" asp-route-id="@item.SocialMediaId" class="btn-sil">Sil</a>
+                            <a asp-controller="SocialMedia" asp-action="Update" asp-route-id="@item.SocialMediaId" class="btn-guncelle">Güncelle</a>
                         </div>
                     </td>
                 </tr>
@@ -147,5 +145,5 @@
     </table>
 </div>
 <div class="action-buttons">
-    <a asp-controller="Message" asp-action="Create" class="btn-guncelle">Yeni Mesaj Bilgisi Ekle</a>
+    <a asp-controller="SocialMedia" asp-action="Create" class="btn-guncelle">Yeni Sosyal Medya Bilgisi Ekle</a>
 </div>
