@@ -1,0 +1,161 @@
+﻿@model CreateAboutDto
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Hakkımızda Ekle";
+}
+
+<style>
+    .about-form-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: 1px solid #e0e0e0;
+        margin-top: 20px;
+        overflow: hidden;
+    }
+
+    .about-form-body {
+        padding: 25px;
+    }
+
+    .about-form-group {
+        margin-bottom: 20px;
+    }
+
+        .about-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #343a40;
+        }
+
+        .about-form-group .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+            .about-form-group .form-control:focus {
+                border-color: #343a40;
+                box-shadow: 0 0 0 3px rgba(52,58,64,0.1);
+                outline: none;
+            }
+
+        .about-form-group textarea {
+            resize: vertical;
+        }
+
+    .about-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 15px;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .btn-about {
+        display: inline-block;
+        padding: 9px 20px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid;
+        transition: all 0.2s ease;
+    }
+
+    .btn-about-save {
+        color: #fff;
+        background-color: #343a40;
+        border-color: #343a40;
+    }
+
+        .btn-about-save:hover {
+            color: #343a40;
+            background-color: #fff;
+        }
+
+    .btn-about-cancel {
+        color: #6c757d;
+        background-color: transparent;
+        border-color: #6c757d;
+    }
+
+        .btn-about-cancel:hover {
+            color: #fff;
+            background-color: #6c757d;
+        }
+
+    @@media (max-width: 576px) {
+        .about-form-body {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="about-form-container">
+
+    <div class="about-form-body">
+
+        <form method="post" asp-action="Create" asp-controller="About" asp-area="Admin">
+
+            <div class="about-form-group">
+                <label asp-for="Description">Açıklama</label>
+                <textarea asp-for="Description" class="form-control" rows="5"
+                          placeholder="Açıklama metnini giriniz..."></textarea>
+            </div>
+
+            <div class="about-form-group">
+                <label asp-for="ImageUrl1">Resim URL 1</label>
+                <input asp-for="ImageUrl1" class="form-control"
+                       placeholder="Birinci resim URL adresini giriniz..." />
+            </div>
+
+            <div class="about-form-group">
+                <label asp-for="ImageUrl2">Resim URL 2</label>
+                <input asp-for="ImageUrl2" class="form-control"
+                       placeholder="İkinci resim URL adresini giriniz..." />
+            </div>
+
+            <div class="about-form-group">
+                <label asp-for="Item1">Madde 1</label>
+                <input asp-for="Item1" class="form-control"
+                       placeholder="Birinci maddeyi giriniz..." />
+            </div>
+
+            <div class="about-form-group">
+                <label asp-for="Item2">Madde 2</label>
+                <input asp-for="Item2" class="form-control"
+                       placeholder="İkinci maddeyi giriniz..." />
+            </div>
+
+            <div class="about-form-group">
+                <label asp-for="Item3">Madde 3</label>
+                <input asp-for="Item3" class="form-control"
+                       placeholder="Üçüncü maddeyi giriniz..." />
+            </div>
+
+            <div class="about-form-group">
+                <label asp-for="Item4">Madde 4</label>
+                <input asp-for="Item4" class="form-control"
+                       placeholder="Dördüncü maddeyi giriniz..." />
+            </div>
+
+            <div class="about-form-actions">
+                <button type="submit" class="btn-about btn-about-save">
+                    Ekle
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
