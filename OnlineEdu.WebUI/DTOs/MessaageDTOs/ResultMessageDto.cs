@@ -1,6 +1,6 @@
 ﻿namespace OnlineEdu.WebUI.DTOs.MessaageDTOs;
 
-public class ResultCourseDto
+public class ResultMessageDto
 {
     public int MessageId { get; set; }
     public string Name { get; set; }
