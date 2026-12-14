@@ -1,8 +1,8 @@
-﻿@model UpdateBannerDto
+﻿@model UpdateBlogCategoryDto
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Banner Güncelle";
+    ViewData["Title"] = "Blog Kategorisi Güncelle";
 }
 
 <style>
@@ -105,19 +105,13 @@
 
     <div class="about-form-body">
 
-        <form method="post" asp-action="Update" asp-controller="Banner" asp-area="Admin">
-            <input type="hidden" asp-for="BannerId" />
+        <form method="post" asp-action="Update" asp-controller="BlogCategory" asp-area="Admin">
+            <input type="hidden" asp-for="BlogCategoryId" />
 
             <div class="about-form-group">
-                <label asp-for="ImageUrl">Resim URL </label>
-                <input asp-for="ImageUrl" class="form-control"
-                       placeholder="Resim URL adresini giriniz..." />
-            </div>
-
-            <div class="about-form-group">
-                <label asp-for="Title">Başlık</label>
-                <input asp-for="Title" class="form-control"
-                       placeholder="Başlığı giriniz..." />
+                <label asp-for="Name">Kategori Adı</label>
+                <input asp-for="Name" class="form-control"
+                       placeholder="Kategori adını giriniz..." />
             </div>
 
             <div class="about-form-actions">
