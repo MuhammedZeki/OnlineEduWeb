@@ -6,6 +6,20 @@
 }
 
 <style>
+    /* Validation hata mesajı */
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    /* Hatalı input görünümü */
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -113,21 +127,24 @@
     <div class="about-form-body">
 
         <form method="post" asp-action="Create" asp-controller="CourseCategory" asp-area="Admin">
-
+            <div asp-validation-summary="ModelOnly"></div>
             <div class="about-form-group">
                 <label asp-for="Name">Kategori Adı</label>
                 <input asp-for="Name" class="form-control"
                        placeholder="Kategori adını giriniz..." />
+                       <span asp-validation-for="Name" class="custom-validation"></span>
             </div>
             <div class="about-form-group">
                 <label asp-for="Icon">Kategori İkonu</label>
                 <input asp-for="Icon" class="form-control"
                        placeholder="Kategori ikonunu giriniz..." />
+                <span asp-validation-for="Icon" class="custom-validation"></span>
             </div>
             <div class="about-form-group">
                 <label asp-for="Description">Kategori Açıklaması</label>
                 <textarea asp-for="Description" class="form-control"
                           placeholder="Kategori açıklamasını giriniz..."></textarea>
+                <span asp-validation-for="Description" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">

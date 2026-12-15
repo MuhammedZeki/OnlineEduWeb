@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.WebUI.DTOs.CourseCategoryDTOs;
+using OnlineEdu.WebUI.Validators.CourseCategoryValidators;
 
 namespace OnlineEdu.WebUI.Areas.Admin.Controllers
 {
@@ -31,11 +32,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateCourseCategoryDto createCourseCategoryDto)
         {
-            if (!ModelState.IsValid)
+            var validate = new CreateCourseCategoryValidator();
+            var validateResult = await validate.ValidateAsync(createCourseCategoryDto);
+            if (!validateResult.IsValid)
             {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
                 return View(createCourseCategoryDto);
             }
-            await _httpClient.PostAsJsonAsync("coursecategories", createCourseCategoryDto);
+            var res = await _httpClient.PostAsJsonAsync("coursecategories", createCourseCategoryDto);
+            if(!res.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Kategori oluşturulamadı.");
+                return View(createCourseCategoryDto);
+            }
             return RedirectToAction("Index");
         }
 
@@ -47,7 +59,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Update(UpdateCourseCategoryDto updateCourseCategoryDto)
         {
-            await _httpClient.PutAsJsonAsync("coursecategories", updateCourseCategoryDto);
+            var validate = new UpdateCourseCategoryValidator();
+            var validateResult = await validate.ValidateAsync(updateCourseCategoryDto);
+            if (!validateResult.IsValid)
+            {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(updateCourseCategoryDto);
+            }
+            var res = await _httpClient.PutAsJsonAsync("coursecategories", updateCourseCategoryDto);
+            if (!res.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Kategori güncellenemedi.");
+                return View(updateCourseCategoryDto);
+            }
             return RedirectToAction("Index");
         }
     }

@@ -144,6 +144,7 @@
 
         <form method="post" asp-action="Update" asp-controller="Blog" asp-area="Admin">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="BlogId" />
             <div class="about-form-group">
                 <label asp-for="Title">Blog Başlığı</label>
 
