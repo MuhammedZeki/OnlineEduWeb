@@ -6,6 +6,21 @@
 }
 
 <style>
+    /* Validation hata mesajı */
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    /* Hatalı input görünümü */
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
+
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -106,19 +121,21 @@
     <div class="about-form-body">
 
         <form method="post" asp-action="Create" asp-controller="BlogCategory" asp-area="Admin">
-            <div asp-validation-summary="All" class="text-danger"></div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="about-form-group">
                 <label asp-for="Name">Kategori Adı</label>
+
                 <input asp-for="Name" class="form-control"
                        placeholder="Kategori adını giriniz..." />
-                <span asp-validation-for="Name" class="text-danger"></span>
+
+                <span asp-validation-for="Name"
+                      class="custom-validation"></span>
             </div>
 
             <div class="about-form-actions">
                 <button type="submit" class="btn-about btn-about-save">
                     Ekle
                 </button>
-            </div>
 
         </form>
 

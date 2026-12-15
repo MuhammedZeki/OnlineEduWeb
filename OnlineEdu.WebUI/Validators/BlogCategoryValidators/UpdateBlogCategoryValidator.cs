@@ -8,7 +8,7 @@ namespace OnlineEdu.WebUI.Validators.BlogCategoryValidators
         public UpdateBlogCategoryValidator()
         {
             RuleFor(x => x.Name).NotEmpty().WithMessage("Kategori adı boş geçilemez.");
-            RuleFor(x => x.Name).MaximumLength(30).WithMessage("Kategori adı 30 karakterden fazla olamaz.");
+            RuleFor(x => x.Name).NotEmpty().WithMessage("Kategori adı boş geçilemez.");
         }
     }
 }

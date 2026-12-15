@@ -6,8 +6,10 @@ builder.Services.AddHttpClient("OnlineEduApi", client =>
 {
     client.BaseAddress = new Uri("https://localhost:7164/api/");
 });
-
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+});
 
 var app = builder.Build();
 
