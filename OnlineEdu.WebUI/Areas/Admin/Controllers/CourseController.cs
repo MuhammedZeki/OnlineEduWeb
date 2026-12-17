@@ -1,10 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using OnlineEdu.WebUI.DTOs.BlogCategoryDTOs;
-using OnlineEdu.WebUI.DTOs.BlogDTOs;
 using OnlineEdu.WebUI.DTOs.CourseCategoryDTOs;
 using OnlineEdu.WebUI.DTOs.CourseDTOs;
-using OnlineEdu.WebUI.Validators.BlogValidators;
 using OnlineEdu.WebUI.Validators.CourseValidators;
 
 namespace OnlineEdu.WebUI.Areas.Admin.Controllers

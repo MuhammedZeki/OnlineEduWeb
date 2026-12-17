@@ -6,6 +6,20 @@
 }
 
 <style>
+    /* Validation hata mesajı */
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    /* Hatalı input görünümü */
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -106,29 +120,33 @@
     <div class="about-form-body">
 
         <form method="post" asp-action="Create" asp-controller="Message" asp-area="Admin">
-
+            <div asp-validation-summary="ModelOnly"></div>
             <div class="about-form-group">
                 <label asp-for="Name">İsim</label>
                 <input asp-for="Name" class="form-control"
                        placeholder="İsim giriniz..." />
+                       <span asp-validation-for="Name" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Email">E-posta</label>
                 <input asp-for="Email" class="form-control"
                        placeholder="E-posta adresini giriniz..." />
+                       <span asp-validation-for="Email" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Subject">Konu</label>
                 <input asp-for="Subject" class="form-control"
                        placeholder="Konuyu giriniz..." />
+                       <span asp-validation-for="Subject" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Content">İçerik</label>
                 <textarea asp-for="Content" class="form-control"
                           placeholder="İçeriği giriniz..."></textarea>
+                       <span asp-validation-for="Content" class="custom-validation"></span>
             </div>
 
             <div class="about-form-actions">

@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.WebUI.DTOs.MessaageDTOs;
+using OnlineEdu.WebUI.Validators.MessageValidators;
 
 namespace OnlineEdu.WebUI.Areas.Admin.Controllers
 {
@@ -30,11 +32,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateMessageDto createMessageDto)
         {
-            if (!ModelState.IsValid)
+            var validate = new CreateMessageValidator();
+            var validateResult = await validate.ValidateAsync(createMessageDto);
+            if (!validateResult.IsValid)
             {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
                 return View(createMessageDto);
             }
-            await _httpClient.PostAsJsonAsync("messages", createMessageDto);
+            var result = await _httpClient.PostAsJsonAsync("messages", createMessageDto);
+            if(!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Mesaj oluşturulurken bir hata oluştu.");
+                return View(createMessageDto);
+            }
             return RedirectToAction("Index");
         }
 
@@ -47,7 +60,23 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Update(UpdateMessageDto updateMessageDto)
         {
-            await _httpClient.PutAsJsonAsync("messages", updateMessageDto);
+            var validate = new UpdateMessageValidator();
+            var validateResult = await validate.ValidateAsync(updateMessageDto);
+            if (!validateResult.IsValid)
+            {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(updateMessageDto);
+            }
+
+            var result = await _httpClient.PutAsJsonAsync("messages", updateMessageDto);
+            if (!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Mesaj güncellenirken bir hata oluştu.");
+                return View(updateMessageDto);
+            }
             return RedirectToAction("Index");
         }
     }

@@ -136,11 +136,21 @@
                     <td>@count</td>
                     <td><img src="@item.ImageUrl1" alt="Resim1" /></td>
                     <td><img src="@item.ImageUrl2" alt="Resim2" /></td>
-                    <td>@item.Description</td>
-                    <td>@item.Item1</td>
-                    <td>@item.Item2</td>
-                    <td>@item.Item3</td>
-                    <td>@item.Item4</td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.Description?.Length > 50 ? item.Description.Substring(0, 50) + "..." : item.Description)
+                    </td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.Item1?.Length > 50 ? item.Item1.Substring(0, 50) + "..." : item.Item1)
+                    </td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.Item2?.Length > 50 ? item.Item2.Substring(0, 50) + "..." : item.Item2)
+                    </td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.Item3?.Length > 50 ? item.Item3.Substring(0, 50) + "..." : item.Item3)
+                    </td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.Item4?.Length > 50 ? item.Item4.Substring(0, 50) + "..." : item.Item4)
+                    </td>
                     <td>
                         <div class="action-buttons">
                             <a asp-controller="About" asp-action="Delete" asp-route-id="@item.AboutId" class="btn-sil">Sil</a>

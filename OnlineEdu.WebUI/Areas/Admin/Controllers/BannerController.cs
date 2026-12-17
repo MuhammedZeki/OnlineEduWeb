@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.WebUI.DTOs.BannerDTOs;
 using OnlineEdu.WebUI.Validators.BannerValidators;
 

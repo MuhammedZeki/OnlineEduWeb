@@ -133,7 +133,9 @@
                     <td>@item.Name</td>
                     <td>@item.Email</td>
                     <td>@item.Subject</td>
-                    <td>@item.Content</td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.Content?.Length > 50 ? item.Content.Substring(0, 50) + "..." : item.Content)
+                    </td>
                     <td>
                         <div class="action-buttons">
                             <a asp-controller="Message" asp-action="Delete" asp-route-id="@item.MessageId" class="btn-sil">Sil</a>

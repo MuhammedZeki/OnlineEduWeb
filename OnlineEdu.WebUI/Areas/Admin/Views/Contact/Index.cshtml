@@ -130,10 +130,14 @@
             {
                 <tr>
                     <td>@count</td>
-                    <td>@item.Address</td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.Address?.Length > 50 ? item.Address.Substring(0, 50) + "..." : item.Address)
+                    </td>
                     <td>@item.Phone</td>
                     <td>@item.Email</td>
-                    <td>@item.MapUrl</td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.MapUrl?.Length > 50 ? item.MapUrl.Substring(0, 50) + "..." : item.MapUrl)
+                    </td>
                     <td>
                         <div class="action-buttons">
                             <a asp-controller="Contact" asp-action="Delete" asp-route-id="@item.ContactId" class="btn-sil">Sil</a>
