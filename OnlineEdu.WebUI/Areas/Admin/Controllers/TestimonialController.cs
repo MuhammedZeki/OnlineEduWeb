@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using OnlineEdu.WebUI.Validators.TestimonialValidators;
+using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.WebUI.DTOs.TestimonialDTOs;
+
 
 namespace OnlineEdu.WebUI.Areas.Admin.Controllers
 {
@@ -29,11 +31,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateTestimonialDto createTestimonialDto)
         {
-            if (!ModelState.IsValid)
+            var validate = new OnlineEdu.WebUI.Validators.TestimonialValidators.CreateTestimonialValidator();
+            var validateResult = await validate.ValidateAsync(createTestimonialDto);
+            if (!validateResult.IsValid)
             {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
                 return View(createTestimonialDto);
             }
-            await _httpClient.PostAsJsonAsync("testimonials", createTestimonialDto);
+            var result = await _httpClient.PostAsJsonAsync("testimonials", createTestimonialDto);
+            if(!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Bir hata oluştu. Lütfen tekrar deneyiniz.");
+                return View(createTestimonialDto);
+            }
             return RedirectToAction("Index");
         }
 
@@ -46,7 +59,21 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Update(UpdateTestimonialDto updateTestimonialDto)
         {
-            await _httpClient.PutAsJsonAsync("testimonials", updateTestimonialDto);
+            var validate= new OnlineEdu.WebUI.Validators.TestimonialValidators.UpdateTestimonialValidator();
+            var validateResult = await validate.ValidateAsync(updateTestimonialDto);
+            if (!validateResult.IsValid){
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(updateTestimonialDto);
+            }
+            var result = await _httpClient.PutAsJsonAsync("testimonials", updateTestimonialDto);
+            if (!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Bir hata oluştu. Lütfen tekrar deneyiniz.");
+                return View(updateTestimonialDto);
+            }
             return RedirectToAction("Index");
         }
     }

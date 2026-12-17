@@ -6,6 +6,19 @@
 }
 
 <style>
+    
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -106,23 +119,26 @@
     <div class="about-form-body">
 
         <form method="post" asp-action="Create" asp-controller="Testimonial" asp-area="Admin">
-
+            <div asp-validation-summary="ModelOnly"></div>
             <div class="about-form-group">
                 <label asp-for="Name">İsim</label>
                 <input asp-for="Name" class="form-control"
                        placeholder="İsmi giriniz..." />
+                       <span asp-validation-for="Name" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Title">Başlık</label>
                 <input asp-for="Title" class="form-control"
                        placeholder="Başlık giriniz..." />
+                <span asp-validation-for="Title" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="ImageUrl">Resim Url</label>
                 <input asp-for="ImageUrl" class="form-control"
                        placeholder="Resim URL adresini giriniz..." />
+                <span asp-validation-for="ImageUrl" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
@@ -134,12 +150,14 @@
                        max="5"
                        step="1"
                        placeholder="Yıldız sayısını giriniz..." />
+                <span asp-validation-for="Star" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Comment">Yorum</label>
                 <textarea asp-for="Comment" class="form-control" rows="5"
                           placeholder="Yorum metnini giriniz..."></textarea>
+                <span asp-validation-for="Comment" class="custom-validation"></span>
             </div>
 
             <div class="about-form-actions">

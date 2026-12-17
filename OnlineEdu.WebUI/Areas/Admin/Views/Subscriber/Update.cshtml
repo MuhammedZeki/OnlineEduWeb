@@ -6,6 +6,19 @@
 }
 
 <style>
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
+
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -16,15 +29,15 @@
         overflow: hidden;
     }
 
+    .about-form-body {
+        padding: 25px;
+    }
+
     .about-form-group .form-check-input {
         width: 20px;
         height: 20px;
         cursor: pointer;
         accent-color: #343a40;
-    }
-
-    .about-form-body {
-        padding: 25px;
     }
 
     .about-form-group {
@@ -113,12 +126,13 @@
     <div class="about-form-body">
 
         <form method="post" asp-action="Update" asp-controller="Subscriber" asp-area="Admin">
-            <input type="hidden" asp-for="SubscriberId" />
-
+            <div asp-validation-summary="ModelOnly"></div>
+            <input asp-for="SubscriberId" type="hidden" />
             <div class="about-form-group">
                 <label asp-for="Email">E-posta</label>
                 <input asp-for="Email" class="form-control"
                        placeholder="E-posta giriniz..." />
+                <span asp-validation-for="Email" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
@@ -126,14 +140,11 @@
                 <input asp-for="IsActive" type="checkbox" class="form-check-input" />
             </div>
 
-            
-
             <div class="about-form-actions">
                 <button type="submit" class="btn-about btn-about-save">
                     Güncelle
                 </button>
             </div>
-
         </form>
 
     </div>

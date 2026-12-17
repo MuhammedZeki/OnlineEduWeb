@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.WebUI.DTOs.SubscriberDTOs;
+using OnlineEdu.WebUI.Validators.SubscriberValidators;
 
 namespace OnlineEdu.WebUI.Areas.Admin.Controllers
 {
@@ -29,11 +30,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateSubscriberDto createSubscriberDto)
         {
-            if (!ModelState.IsValid)
+            var validate = new CreateSubscriberValidator();
+            var validateResult = await validate.ValidateAsync(createSubscriberDto);
+            if (!validateResult.IsValid)
             {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
                 return View(createSubscriberDto);
             }
-            await _httpClient.PostAsJsonAsync("subscribers", createSubscriberDto);
+            var result = await _httpClient.PostAsJsonAsync("subscribers", createSubscriberDto);
+            if (!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError(string.Empty, "An error occurred while creating the subscriber.");
+                return View(createSubscriberDto);
+            }
             return RedirectToAction("Index");
         }
 
@@ -46,7 +58,21 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Update(UpdateSubscriberDto updateSubscriberDto)
         {
-            await _httpClient.PutAsJsonAsync("subscribers", updateSubscriberDto);
+            var validate = new UpdateSubscriberValidator();
+            var validateResult = await validate.ValidateAsync(updateSubscriberDto);
+            if (!validateResult.IsValid) {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(updateSubscriberDto);
+            }
+            var result = await _httpClient.PutAsJsonAsync("subscribers", updateSubscriberDto);
+            if (!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError(string.Empty, "An error occurred while updating the subscriber.");
+                return View(updateSubscriberDto);
+            }
             return RedirectToAction("Index");
         }
     }
