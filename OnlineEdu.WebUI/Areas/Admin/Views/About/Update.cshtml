@@ -6,6 +6,20 @@
 }
 
 <style>
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    /* Hatalı input görünümü */
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
+
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -103,52 +117,57 @@
 
 <div class="about-form-container">
 
-   <div class="about-form-body">
+    <div class="about-form-body">
 
         <form method="post" asp-action="Update" asp-controller="About" asp-area="Admin">
-
-            <input type="hidden" asp-for="AboutId" />
-
+            <div asp-validation-summary="ModelOnly"></div>
             <div class="about-form-group">
                 <label asp-for="Description">Açıklama</label>
                 <textarea asp-for="Description" class="form-control" rows="5"
                           placeholder="Açıklama metnini giriniz..."></textarea>
+                <span asp-validation-for="Description" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="ImageUrl1">Resim URL 1</label>
                 <input asp-for="ImageUrl1" class="form-control"
                        placeholder="Birinci resim URL adresini giriniz..." />
+                <span asp-validation-for="ImageUrl1" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="ImageUrl2">Resim URL 2</label>
                 <input asp-for="ImageUrl2" class="form-control"
                        placeholder="İkinci resim URL adresini giriniz..." />
+                <span asp-validation-for="ImageUrl2" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Item1">Madde 1</label>
                 <input asp-for="Item1" class="form-control"
                        placeholder="Birinci maddeyi giriniz..." />
+                <span asp-validation-for="Item1" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Item2">Madde 2</label>
                 <input asp-for="Item2" class="form-control"
                        placeholder="İkinci maddeyi giriniz..." />
+                <span asp-validation-for="Item2" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Item3">Madde 3</label>
                 <input asp-for="Item3" class="form-control"
                        placeholder="Üçüncü maddeyi giriniz..." />
+                <span asp-validation-for="Item3" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Item4">Madde 4</label>
                 <input asp-for="Item4" class="form-control"
                        placeholder="Dördüncü maddeyi giriniz..." />
+                <span asp-validation-for="Item4" class="custom-validation"></span>
             </div>
 
             <div class="about-form-actions">
