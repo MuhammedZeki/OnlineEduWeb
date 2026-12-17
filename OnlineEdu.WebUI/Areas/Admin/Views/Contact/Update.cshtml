@@ -6,6 +6,19 @@
 }
 
 <style>
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
+
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -106,30 +119,35 @@
     <div class="about-form-body">
 
         <form method="post" asp-action="Update" asp-controller="Contact" asp-area="Admin">
-            <input type="hidden" asp-for="ContactId" />
-
+            <div asp-validation-summary="ModelOnly" class="text-danger">
+            </div>
+            <input asp-for="ContactId" type="hidden" />
             <div class="about-form-group">
                 <label asp-for="Address">Adres</label>
                 <input asp-for="Address" class="form-control"
                        placeholder="Adresi giriniz..." />
+                <span asp-validation-for="Address" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Phone">Telefon</label>
                 <input asp-for="Phone" class="form-control"
                        placeholder="Telefon numarasını giriniz..." />
+                <span asp-validation-for="Phone" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Email">E-posta</label>
                 <input asp-for="Email" class="form-control"
                        placeholder="E-posta adresini giriniz..." />
+                <span asp-validation-for="Email" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
-                <label asp-for="MapUrl">Harita URL</label>
+                <label asp-for="MapUrl">Harita URL </label>
                 <input asp-for="MapUrl" class="form-control"
                        placeholder="Harita URL adresini giriniz..." />
+                <span asp-validation-for="MapUrl" class="custom-validation"></span>
             </div>
 
             <div class="about-form-actions">
@@ -137,8 +155,6 @@
                     Güncelle
                 </button>
             </div>
-
         </form>
-
     </div>
 </div>

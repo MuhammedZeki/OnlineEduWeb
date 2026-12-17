@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.WebUI.DTOs.ContactDTOs;
+using OnlineEdu.WebUI.Validators.ContactValidators;
 
 namespace OnlineEdu.WebUI.Areas.Admin.Controllers
 {
@@ -29,11 +30,23 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateContactDto createContactDto)
         {
-            if (!ModelState.IsValid)
+            var validate = new CreateContactValidator();
+            var validateResult = await validate.ValidateAsync(createContactDto);
+
+            if (!validateResult.IsValid)
             {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
                 return View(createContactDto);
             }
-            await _httpClient.PostAsJsonAsync("contacts", createContactDto);
+            var result = await _httpClient.PostAsJsonAsync("contacts", createContactDto);
+            if(!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "İletişim bilgisi oluşturulurken bir hata oluştu.");
+                return View(createContactDto);
+            }
             return RedirectToAction("Index");
         }
 
@@ -46,7 +59,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Update(UpdateContactDto updateContactDto)
         {
-            await _httpClient.PutAsJsonAsync("contacts", updateContactDto);
+            var validate = new UpdateContactValidator();
+            var validateResult = await validate.ValidateAsync(updateContactDto);
+            if (!validateResult.IsValid) {
+                foreach (var error in validateResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(updateContactDto);
+            }
+
+            var result = await _httpClient.PutAsJsonAsync("contacts", updateContactDto);
+            if (!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "İletişim bilgisi güncellenirken bir hata oluştu.");
+                return View(updateContactDto);
+            }
             return RedirectToAction("Index");
         }
     }
