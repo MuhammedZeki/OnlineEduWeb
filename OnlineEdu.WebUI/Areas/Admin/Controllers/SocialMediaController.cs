@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.WebUI.DTOs.SocialMediaDTOs;
+using OnlineEdu.WebUI.Validators.SocialMediaValidators;
 
 namespace OnlineEdu.WebUI.Areas.Admin.Controllers
 {
@@ -31,11 +32,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
     [HttpPost]
     public async Task<IActionResult> Create(CreateSocialMediaDto createSocialMediaDto)
     {
-        if (!ModelState.IsValid)
+        var validate = new CreateSocialMediaValidator();
+        var validateResult = await validate.ValidateAsync(createSocialMediaDto);
+        if (!validateResult.IsValid)
         {
+            foreach (var error in validateResult.Errors)
+            {
+                ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+            }
             return View(createSocialMediaDto);
         }
-        await _httpClient.PostAsJsonAsync("socialmedias", createSocialMediaDto);
+        var result = await _httpClient.PostAsJsonAsync("socialmedias", createSocialMediaDto);
+        if(!result.IsSuccessStatusCode)
+        {
+            ModelState.AddModelError("", "Sosyal medya girişi oluşturulurken bir hata oluştu.");
+            return View(createSocialMediaDto);
+        }
         return RedirectToAction("Index");
     }
 
@@ -48,7 +60,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
     [HttpPost]
     public async Task<IActionResult> Update(UpdateSocialMediaDto updateSocialMediaDto)
     {
-        await _httpClient.PutAsJsonAsync("socialmedias", updateSocialMediaDto);
+        var validate = new UpdateSocialMediaValidator();
+        var validateResult = await validate.ValidateAsync(updateSocialMediaDto);
+        if (!validateResult.IsValid)
+        {
+            foreach (var error in validateResult.Errors)
+            {
+                ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+            }
+            return View(updateSocialMediaDto);
+        }
+        var result = await _httpClient.PutAsJsonAsync("socialmedias", updateSocialMediaDto);
+        if (!result.IsSuccessStatusCode)
+        {
+            ModelState.AddModelError("", "Sosyal medya girişi güncellenirken bir hata oluştu.");
+            return View(updateSocialMediaDto);
+        }
         return RedirectToAction("Index");
     }
 }

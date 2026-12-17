@@ -130,7 +130,9 @@
                 <tr>
                     <td>@count</td>
                     <td>@item.Icon</td>
-                    <td>@item.Url</td>
+                    <td style="width:200px; overflow-wrap:break-word; word-break:break-word;">
+                        @(item.Url?.Length > 50 ? item.Url.Substring(0, 50) + "..." : item.Url)
+                    </td>
                     <td>@item.Title</td>
                     <td>
                         <div class="action-buttons">

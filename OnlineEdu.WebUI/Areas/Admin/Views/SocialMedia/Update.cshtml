@@ -6,6 +6,19 @@
 }
 
 <style>
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
+
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -106,31 +119,36 @@
     <div class="about-form-body">
 
         <form method="post" asp-action="Update" asp-controller="SocialMedia" asp-area="Admin">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="SocialMediaId" />
-
             <div class="about-form-group">
                 <label asp-for="Icon">İkon</label>
                 <input asp-for="Icon" class="form-control"
                        placeholder="İkon giriniz..." />
+                <span class="custom-validation" asp-validation-for="Icon"></span>
             </div>
 
             <div class="about-form-group">
-                <label asp-for="Url">Url</label>
+                <label asp-for="Url">URL</label>
                 <input asp-for="Url" class="form-control"
-                       placeholder="Url giriniz..." />
+                       placeholder="URL giriniz..." />
+                <span class="custom-validation" asp-validation-for="Url"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Title">Başlık</label>
                 <input asp-for="Title" class="form-control"
                        placeholder="Başlığı giriniz..." />
+                <span class="custom-validation" asp-validation-for="Title"></span>
             </div>
+
 
             <div class="about-form-actions">
                 <button type="submit" class="btn-about btn-about-save">
                     Güncelle
                 </button>
             </div>
+
 
         </form>
 
