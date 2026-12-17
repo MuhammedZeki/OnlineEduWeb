@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using OnlineEdu.WebUI.DTOs.BannerDTOs;
+using OnlineEdu.WebUI.Validators.BannerValidators;
 
 namespace OnlineEdu.WebUI.Areas.Admin.Controllers
 {
@@ -31,11 +33,22 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateBannerDto createBannerDto)
         {
-            if (!ModelState.IsValid)
+            var validate = new CreateBannerValidator();
+            var validationResult =await validate.ValidateAsync(createBannerDto);
+            if (!validationResult.IsValid)
             {
+                foreach (var error in validationResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
                 return View(createBannerDto);
             }
-            await _httpClient.PostAsJsonAsync("banners", createBannerDto);
+            var result = await _httpClient.PostAsJsonAsync("banners", createBannerDto);
+            if (!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Banner oluşturulamadı.");
+                return View(createBannerDto);
+            }
             return RedirectToAction("Index");
         }
         public async Task<IActionResult> Update(int id)
@@ -46,7 +59,21 @@ namespace OnlineEdu.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Update(UpdateBannerDto updateBannerDto)
         {
-            await _httpClient.PutAsJsonAsync("banners", updateBannerDto);
+            var validate = new UpdateBannerValidator();
+            var validationResult = await validate.ValidateAsync(updateBannerDto);
+            if (!validationResult.IsValid)
+                foreach (var error in validationResult.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                    return View(updateBannerDto);
+                }
+
+            var result = await _httpClient.PutAsJsonAsync("banners", updateBannerDto);
+            if (!result.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Banner güncellenemedi.");
+                return View(updateBannerDto);
+            }
             return RedirectToAction("Index");
         }
     }

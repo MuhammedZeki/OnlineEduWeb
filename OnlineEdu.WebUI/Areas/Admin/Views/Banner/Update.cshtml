@@ -1,11 +1,24 @@
-﻿@model UpdateBlogCategoryDto
+﻿@model UpdateBannerDto
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Blog Kategorisi Güncelle";
+    ViewData["Title"] = "Banner Güncelle";
 }
 
 <style>
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
+
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -105,13 +118,21 @@
 
     <div class="about-form-body">
 
-        <form method="post" asp-action="Update" asp-controller="BlogCategory" asp-area="Admin">
-            <input type="hidden" asp-for="BlogCategoryId" />
+        <form method="post" asp-action="Update" asp-controller="Banner" asp-area="Admin">
+            <div asp-validation-summary="ModelOnly" class="custom-validation"></div>
+            <input type="hidden" asp-for="BannerId" />
+            <div class="about-form-group">
+                <label asp-for="ImageUrl">Resim URL </label>
+                <input asp-for="ImageUrl" class="form-control"
+                       placeholder="Resim URL adresini giriniz..." />
+                <span asp-validation-for="ImageUrl" class="custom-validation"></span>
+            </div>
 
             <div class="about-form-group">
-                <label asp-for="Name">Kategori Adı</label>
-                <input asp-for="Name" class="form-control"
-                       placeholder="Kategori adını giriniz..." />
+                <label asp-for="Title">Başlık</label>
+                <input asp-for="Title" class="form-control"
+                       placeholder="Başlığı giriniz..." />
+                <span asp-validation-for="Title" class="custom-validation"></span>
             </div>
 
             <div class="about-form-actions">

@@ -121,6 +121,7 @@
 
         <form method="post" asp-action="Update" asp-controller="About" asp-area="Admin">
             <div asp-validation-summary="ModelOnly"></div>
+            <input type="hidden" asp-for="AboutId"/>
             <div class="about-form-group">
                 <label asp-for="Description">Açıklama</label>
                 <textarea asp-for="Description" class="form-control" rows="5"

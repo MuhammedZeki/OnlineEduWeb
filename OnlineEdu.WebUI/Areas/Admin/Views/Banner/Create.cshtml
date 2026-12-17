@@ -6,6 +6,19 @@
 }
 
 <style>
+    .custom-validation {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 7px;
+        font-weight: 500;
+    }
+
+    .input-validation-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafa;
+    }
+
     .about-form-container {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #fff;
@@ -111,12 +124,14 @@
                 <label asp-for="ImageUrl">Resim URL </label>
                 <input asp-for="ImageUrl" class="form-control"
                        placeholder="Resim URL adresini giriniz..." />
+                <span asp-validation-for="ImageUrl" class="custom-validation"></span>
             </div>
 
             <div class="about-form-group">
                 <label asp-for="Title">Başlık</label>
                 <input asp-for="Title" class="form-control"
                        placeholder="Başlığı giriniz..." />
+                <span asp-validation-for="Title" class="custom-validation"></span>
             </div>
 
             <div class="about-form-actions">
