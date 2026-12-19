@@ -48,5 +48,11 @@ namespace OnlineEdu.API.Controllers
             _courseCategoryService.TUpdate(newValue);
             return Ok("Kurs Kategorisi Güncellendi");
         }
+        [HttpGet("GetActiveCourseCategories")]
+        public IActionResult GetActiveCourseCategories()
+        {
+            var result = _courseCategoryService.TGetByFilterList(x => x.IsShown == true);
+            return Ok(result);
+        }
     }
 }

@@ -129,6 +129,7 @@
 
         <form method="post" asp-action="Update" asp-controller="CourseCategory" asp-area="Admin">
             <div asp-validation-summary="ModelOnly"></div>
+            <input type="hidden" asp-for="CourseCategoryId" />
             <div class="about-form-group">
                 <label asp-for="Name">Kategori Adı</label>
                 <input asp-for="Name" class="form-control"

@@ -120,7 +120,7 @@
     <div class="about-form-body">
 
         <form method="post" asp-action="Update" asp-controller="Testimonial" asp-area="Admin">
-            <div asp-validation-summary="ModelOnly"></div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input asp-for="TestimonialId" type="hidden" />
             <div class="about-form-group">
                 <label asp-for="Name">İsim</label>

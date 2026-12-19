@@ -1,5 +1,16 @@
 ﻿@model List<ResultBannerDto>
+<style>
+    .slider-height {
+        min-height: 600px;
+        height: 600px;
+    }
 
+    .slider-active,
+    .single-slider {
+        width: 100%;
+        overflow: hidden;
+    }
+</style>
 <div class="slider-area ">
     <div class="slider-active">
         @foreach (var item in Model)
@@ -12,7 +23,7 @@
                             <div class="hero__caption">
                                 <span data-animation="fadeInLeft" data-delay=".2s">Popüler Kurslar</span>
                                 <h1 data-animation="fadeInLeft" data-delay=".4s">@item.Title</h1>
-                                <div class="hero__btn">
+                                <div class="hero_é_btn">
                                     <a href="industries.html" class="btn hero-btn" data-animation="fadeInLeft" data-delay=".8s">Hadi Başla</a>
                                 </div>
                             </div>
