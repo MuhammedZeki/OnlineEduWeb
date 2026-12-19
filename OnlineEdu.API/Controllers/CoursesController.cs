@@ -47,5 +47,11 @@ namespace OnlineEdu.API.Controllers
             _courseService.TUpdate(Course);
             return Ok("Kurs bilgileri güncellendi");
         }
+        [HttpGet("GetActiveCourses")]
+        public IActionResult GetActiveCourses()
+        {
+            var courses = _courseService.TGetByFilterList(x => x.IsShown == true);
+            return Ok(courses);
+        }
     }
 }
